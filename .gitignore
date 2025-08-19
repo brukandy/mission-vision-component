@@ -1,0 +1,5 @@
+# Ignore all files except mission-vision-combined.html
+*
+!mission-vision-combined.html
+!.gitignore
+!README.md

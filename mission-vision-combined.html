@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission & Vision Component - Combined</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+        }
+
+        /* Mission Section */
+        .mission-section {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: #ffffff;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 80px;
+        }
+
+        /* Vision Section */
+        .vision-section {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #0f1419 0%, #1a2332 25%, #2a3f5f 75%, #1e3c72 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 80px;
+        }
+
+        /* Content Box */
+        .content-box {
+            max-width: 600px;
+            width: 100%;
+            z-index: 10;
+            position: relative;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            font-weight: 400;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .mission-section .section-subtitle {
+            color: #1a237e;
+        }
+
+        .vision-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .section-text {
+            font-size: 1.5rem;
+            font-weight: 400;
+            line-height: 1.6;
+            font-family: 'EB Garamond', serif;
+        }
+
+        .mission-section .section-text {
+            color: #1a237e;
+        }
+
+        .vision-section .section-text {
+            color: #ffffff;
+        }
+
+        .section-text .highlight {
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* Large Background Text */
+        .large-text {
+            position: fixed;
+            bottom: -30px;
+            left: -80px;
+            font-size: clamp(200px, 60vw, 500px);
+            font-weight: 700;
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: -0.02em;
+            line-height: 0.9;
+            pointer-events: none;
+            z-index: 1;
+            white-space: nowrap;
+            transform: translateX(0px);
+            transition: transform 0.1s ease-out;
+        }
+
+        .mission-section .large-text {
+            color: rgba(26, 35, 126, 0.1);
+        }
+
+        .vision-section .large-text {
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Design - Mobile */
+        @media (max-width: 768px) {
+            .mission-section,
+            .vision-section {
+                padding: 60px 20px;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .content-box {
+                max-width: 100%;
+            }
+
+            .section-text {
+                font-size: 1.2rem;
+            }
+
+            .large-text {
+                font-size: clamp(80px, 12vw, 200px);
+                bottom: -15px;
+                left: -30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mission-section,
+            .vision-section {
+                padding: 40px 16px;
+            }
+
+            .section-text {
+                font-size: 1.1rem;
+            }
+
+            .large-text {
+                font-size: 33vh !important;
+                bottom: 0px;
+                left: -40px;
+                line-height: 0.8;
+            }
+        }
+
+        /* Animazioni */
+        .content-box {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="large-text" id="missionText">Mission</div>
+        <div class="content-box">
+            <div class="section-subtitle">La nostra Mission</div>
+            <div class="section-text">
+                Elevare il potere <span class="highlight">intellettuale</span> ed <span class="highlight">economico</span> dell'essere umano grazie al <span class="highlight">sapere</span>.
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="vision-section">
+        <div class="large-text" id="visionText">Vision</div>
+        <div class="content-box">
+            <div class="section-subtitle">La nostra Vision</div>
+            <div class="section-text">
+                Essere il motore globale della trasformazione <span class="highlight">intellettuale</span> ed <span class="highlight">economica</span>, contribuendo a creare un mondo in cui ogni individuo ha accesso illimitato al <span class="highlight">sapere</span> e alle opportunità.
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Animazione del testo durante lo scroll (come nel progetto delle sfere)
+        let ticking = false;
+
+        function updateTextPosition() {
+            const scrollY = window.pageYOffset;
+            const missionText = document.getElementById('missionText');
+            const visionText = document.getElementById('visionText');
+            
+            // Movimento verso destra basato sullo scroll
+            const moveX = scrollY * 0.15;
+            
+            if (missionText) {
+                missionText.style.transform = `translateX(${moveX}px)`;
+            }
+            
+            if (visionText) {
+                visionText.style.transform = `translateX(${moveX}px)`;
+            }
+            
+            ticking = false;
+        }
+
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(updateTextPosition);
+                ticking = true;
+            }
+        }
+
+        // Event listener per lo scroll
+        window.addEventListener('scroll', requestTick);
+
+        // Prevenzione del drag del testo
+        document.addEventListener('selectstart', function(e) {
+            if (e.target.classList.contains('large-text')) {
+                e.preventDefault();
+            }
+        });
+
+        // Inizializzazione
+        document.addEventListener('DOMContentLoaded', function() {
+            // Avvia l'animazione di entrata
+            setTimeout(() => {
+                const contentBoxes = document.querySelectorAll('.content-box');
+                contentBoxes.forEach((box, index) => {
+                    setTimeout(() => {
+                        box.style.opacity = '1';
+                        box.style.transform = 'translateY(0)';
+                    }, index * 200);
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
