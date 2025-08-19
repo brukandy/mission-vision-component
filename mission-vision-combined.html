@@ -14,16 +14,27 @@
             box-sizing: border-box;
         }
 
-        body {
+        html, body {
             font-family: 'Cormorant Garamond', serif;
             overflow-x: hidden;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Ensure full width in iframe */
+        body {
+            min-width: 100%;
+            display: block;
         }
 
         /* Mission Section */
         .mission-section {
             position: relative;
-            width: 100vw;
+            width: 100%;
             height: 100vh;
+            min-height: 600px;
             background: #ffffff;
             overflow: hidden;
             display: flex;
@@ -35,8 +46,9 @@
         /* Vision Section */
         .vision-section {
             position: relative;
-            width: 100vw;
+            width: 100%;
             height: 100vh;
+            min-height: 600px;
             background: linear-gradient(135deg, #0f1419 0%, #1a2332 25%, #2a3f5f 75%, #1e3c72 100%);
             overflow: hidden;
             display: flex;
